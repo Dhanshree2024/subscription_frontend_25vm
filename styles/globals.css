@@ -1,0 +1,437 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 14px;
+  
+  /* Brand Colors */
+  --primary: #0068FF;
+  --primary-hover: #0056CC;
+  --accent: #00DAFB;
+  --background-light: #F9FAFB;
+  --surface-card: #FFFFFF;
+  --border-divider: #DDE3EB;
+  --input-border: #C1C9D4;
+  --text-primary: #1B243E;
+  --text-secondary: #667085;
+  --text-muted: #A0A9B8;
+  --sidebar-bg: #1B243E;
+  --sidebar-text-active: #FFFFFF;
+  --sidebar-text-inactive: #A0A9B8;
+  --success: #00C18E;
+  --error: #FF4D4F;
+  --warning: #FFC107;
+  --info: #04A2FB;
+  --hover-highlight: #E5F0FF;
+  --disabled-bg: #F3F4F6;
+
+  /* Mapped to Tailwind tokens */
+  --background: var(--background-light);
+  --foreground: var(--text-primary);
+  --card: var(--surface-card);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-card);
+  --popover-foreground: var(--text-primary);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--background-light);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--disabled-bg);
+  --muted-foreground: var(--text-muted);
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--error);
+  --destructive-foreground: #FFFFFF;
+  --border: var(--border-divider);
+  --border-input: var(--input-border);
+  --input: transparent;
+  --input-background: var(--surface-card);
+  --switch-background: var(--border-divider);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: var(--accent);
+  --chart-3: var(--success);
+  --chart-4: var(--warning);
+  --chart-5: var(--error);
+  --radius: 0.625rem;
+  --sidebar: var(--sidebar-bg);
+  --sidebar-foreground: var(--sidebar-text-inactive);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--sidebar-text-active);
+  --sidebar-accent: var(--hover-highlight);
+  --sidebar-accent-foreground: var(--text-primary);
+  --sidebar-border: var(--border-divider);
+  --sidebar-ring: var(--primary);
+}
+
+.dark {
+  /* Dark theme improvements with better contrast and readability */
+  --background: #0F1419;
+  --foreground: #F8FAFC;
+  --card: #1E293B;
+  --card-foreground: #F8FAFC;
+  --popover: #1E293B;
+  --popover-foreground: #F8FAFC;
+  --primary: var(--primary);
+  --primary-foreground: #FFFFFF;
+  --primary-hover: #0056CC;
+  --secondary: #334155;
+  --secondary-foreground: #F1F5F9;
+  --muted: #334155;
+  --muted-foreground: #94A3B8;
+  --accent: #334155;
+  --accent-foreground: #F1F5F9;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #334155;
+  --border-input: #475569;
+  --input: #1E293B;
+  --input-background: #1E293B;
+  --switch-background: #475569;
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: var(--accent);
+  --chart-3: #10B981;
+  --chart-4: #F59E0B;
+  --chart-5: #EF4444;
+  
+  /* Dark theme specific text colors for better readability */
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --hover-highlight: #1E40AF20;
+  --disabled-bg: #334155;
+  
+  /* Sidebar dark theme */
+  --sidebar: #0F1419;
+  --sidebar-foreground: #94A3B8;
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #F8FAFC;
+  --sidebar-accent: #1E40AF20;
+  --sidebar-accent-foreground: #F8FAFC;
+  --sidebar-border: #334155;
+  --sidebar-ring: var(--primary);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-input: var(--border-input);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Custom brand color utilities */
+  --color-brand-primary: var(--primary);
+  --color-brand-primary-hover: var(--primary-hover);
+  --color-brand-accent: var(--accent);
+  --color-brand-success: var(--success);
+  --color-brand-error: var(--error);
+  --color-brand-warning: var(--warning); 
+  --color-brand-info: var(--info);
+  --color-brand-hover: var(--hover-highlight);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Improved focus states for dark theme */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+  
+  /* Better scrollbar styling for dark theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+  
+  /* Dark theme scrollbar */
+  .dark ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+  
+  .dark ::-webkit-scrollbar-thumb {
+    background: var(--muted-foreground);
+    opacity: 0.3;
+  }
+  
+  .dark ::-webkit-scrollbar-thumb:hover {
+    opacity: 0.5;
+  }
+}
+
+/**
+ * Enhanced typography with better dark theme support
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+      color: var(--foreground);
+      letter-spacing: -0.025em;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+      color: var(--foreground);
+      letter-spacing: -0.025em;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+      color: var(--foreground);
+      letter-spacing: -0.025em;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+      color: var(--foreground);
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.6;
+      color: var(--muted-foreground);
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+      color: var(--foreground);
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+      color: var(--foreground);
+    }
+    
+    /* Enhanced link styling for dark theme */
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    
+    a:hover {
+      color: var(--primary-hover);
+    }
+    
+    /* Better code styling for dark theme */
+    code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.875em;
+      background: var(--muted);
+      color: var(--foreground);
+      padding: 0.125rem 0.25rem;
+      border-radius: 0.25rem;
+    }
+    
+    pre {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.875em;
+      background: var(--muted);
+      color: var(--foreground);
+      padding: 1rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Additional dark theme improvements */
+.dark {
+  color-scheme: dark;
+}
+
+/* Theme-aware text color utilities */
+.text-theme-primary {
+  color: var(--foreground);
+}
+
+.text-theme-secondary {
+  color: var(--muted-foreground);
+}
+
+.text-theme-muted {
+  color: var(--muted-foreground);
+}
+
+.text-theme-accent {
+  color: var(--primary);
+}
+
+.text-theme-success {
+  color: var(--brand-success);
+}
+
+.text-theme-error {
+  color: var(--brand-error);
+}
+
+.text-theme-warning {
+  color: var(--brand-warning);
+}
+
+.text-theme-info {
+  color: var(--brand-info);
+}
+
+/* Background color utilities for theme awareness */
+.bg-theme-card {
+  background-color: var(--card);
+}
+
+.bg-theme-muted {
+  background-color: var(--muted);
+}
+
+.bg-theme-accent {
+  background-color: var(--primary);
+}
+
+.bg-theme-secondary {
+  background-color: var(--secondary);
+}
+
+/* Border color utilities for theme awareness */
+.border-theme-default {
+  border-color: var(--border);
+}
+
+.border-theme-input {
+  border-color: var(--border-input);
+}
+
+.border-theme-accent {
+  border-color: var(--primary);
+}
+
+/* Logo theming utilities */
+.logo-theme-transition {
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.dark .logo-dark-mode {
+  filter: brightness(1.1) contrast(1.05);
+}
+
+.light .logo-light-mode {
+  filter: brightness(1) contrast(1);
+}
+
+/* Enhanced selection colors for dark theme */
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.dark ::selection {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+/* Better form styling in dark theme */
+.dark input[type="text"],
+.dark input[type="email"],
+.dark input[type="password"],
+.dark input[type="number"],
+.dark input[type="tel"],
+.dark input[type="url"],
+.dark input[type="search"],
+.dark textarea,
+.dark select {
+  background-color: var(--input-background);
+  border-color: var(--border-input);
+  color: var(--foreground);
+}
+
+.dark input[type="text"]:focus,
+.dark input[type="email"]:focus,
+.dark input[type="password"]:focus,
+.dark input[type="number"]:focus,
+.dark input[type="tel"]:focus,
+.dark input[type="url"]:focus,
+.dark input[type="search"]:focus,
+.dark textarea:focus,
+.dark select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}

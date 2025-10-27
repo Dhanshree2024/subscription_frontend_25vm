@@ -1,0 +1,13 @@
+// src/api/features.ts
+import client from "../../pricing/API/client";
+import { toast } from "sonner";
+
+export const fetchAllPlanDetails = async () => {
+  try {
+    const response = await client.post("/organizational-profile/plans-with-features");
+    return response?.data || { data: [], total: 0 };
+  } catch (error) {
+    toast.error("Error fetching features.");
+    return { data: [], total: 0 };
+  }
+};
